@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "企业资料",
+  "usingComponents": {
+    "t-button": "tdesign-miniprogram/button/button",
+    "tag-picker": "../../components/tag-picker/index"
+  }
+}

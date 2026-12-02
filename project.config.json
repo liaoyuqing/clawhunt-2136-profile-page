@@ -1,0 +1,116 @@
+{
+  "description": "ClawHunt 2136 member profile and enterprise profile pages (native mini program, TypeScript + TDesign, mocked API)",
+  "miniprogramRoot": "miniprogram/",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "clawhunt-2136-profile-page",
+  "libVersion": "3.17.5",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": false,
+    "coverView": true,
+    "packNpmManually": true,
+    "packNpmRelationList": [
+      {
+        "packageJsonPath": "./package.json",
+        "miniprogramNpmDistDir": "./miniprogram/"
+      }
+    ],
+    "nodeModules": true,
+    "useCompilerPlugins": [
+      "typescript"
+    ],
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "condition": false
+  },
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2,
+    "quoteStyle": "single"
+  },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "个人资料-默认",
+          "pathName": "pkg-member/profile/index",
+          "query": "",
+          "scene": 1001
+        },
+        {
+          "name": "个人资料-联系方式被拒",
+          "pathName": "pkg-member/profile/index",
+          "query": "case=contact",
+          "scene": 1001
+        },
+        {
+          "name": "个人资料-敏感内容",
+          "pathName": "pkg-member/profile/index",
+          "query": "case=risky",
+          "scene": 1001
+        },
+        {
+          "name": "个人资料-未保存返回",
+          "pathName": "pkg-member/profile/index",
+          "query": "case=dirty",
+          "scene": 1001
+        },
+        {
+          "name": "企业资料-可编辑",
+          "pathName": "pkg-member/enterprise-edit/index",
+          "query": "view=editable",
+          "scene": 1001
+        },
+        {
+          "name": "企业资料-待员工确认",
+          "pathName": "pkg-member/enterprise-edit/index",
+          "query": "view=pending",
+          "scene": 1001
+        },
+        {
+          "name": "企业资料-已驳回",
+          "pathName": "pkg-member/enterprise-edit/index",
+          "query": "view=rejected",
+          "scene": 1001
+        },
+        {
+          "name": "企业资料-部分通过",
+          "pathName": "pkg-member/enterprise-edit/index",
+          "query": "view=partial",
+          "scene": 1001
+        },
+        {
+          "name": "企业资料-普通成员只读",
+          "pathName": "pkg-member/enterprise-edit/index",
+          "query": "view=readonly",
+          "scene": 1001
+        },
+        {
+          "name": "企业资料-标签已满5个",
+          "pathName": "pkg-member/enterprise-edit/index",
+          "query": "view=editable-preset-limit",
+          "scene": 1001
+        }
+      ]
+    }
+  },
+  "simulatorPluginLibVersion": {}
+}

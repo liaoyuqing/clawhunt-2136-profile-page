@@ -1,0 +1,66 @@
+# AC 状态实测记录（ClawHunt #2136 资料维护页）
+# 采集时间：2026-12-03 00:20–00:32 (Asia/Shanghai)
+# 采集方式：微信开发者工具 CLI（wechatide）+ MCP automator；数值来自 automation_page_action getData 的真实返回值，截图来自 simulator_screenshot
+# 字段固定为：条目 / 期望值 / 实测值 / 证据文件 / 结果
+
+[AC1-1] 个人资料编辑态（管理员本人）
+期望值：页面加载后简介字数计数为 27；三个字段均有值；errors 为空对象；保存按钮可点击
+实测值：bioCount=27；form={nickname:'张示例', jobTitle:'招商经理', bio:'负责会员空间招商与资源对接，关注智能制造与供应链协同。'}；errors={}
+证据文件：docs/evidence/ac1-01-profile-edit.png
+结果：PASS
+
+[AC1-2] 企业资料可编辑态（管理员，草稿）
+期望值：role=admin 且 editable=true；企业全称/统一社会信用代码/会员等级三项为只读文本；底部按钮文案为“提交员工确认”
+实测值：role=admin；editable=true；diff=[]（无待审记录）；只读三项以 ro-full-name/ro-credit-code/ro-member-level 节点渲染
+证据文件：docs/evidence/ac1-02-enterprise-editable.png、docs/evidence/ac1-02b-enterprise-tags.png
+结果：PASS
+
+[AC1-3] 待员工确认态（含前后对比）
+期望值：editable=false；顶部提示条标题为“已提交，等待企业员工确认”，正文含提交时间；diff 条数为 4（企业简称/企业简介/行业标签/人员规模）；底部提供“撤回提交”
+实测值：editable=false；notice.title='已提交，等待企业员工确认'；notice.lines=['提交时间 2026-12-02 21:40','确认前资料为只读，可撤回本次提交']；diff.length=4（shortName、intro、industryTags、staffScale）；页面标题行右侧显示“撤回提交”
+证据文件：docs/evidence/ac1-03-enterprise-pending.png、docs/evidence/ac1-03b-enterprise-pending-diff.png
+结果：PASS
+
+[AC1-4] 已驳回态
+期望值：提示条为错误色；含驳回原因、未通过字段清单、审核人与时间；底部按钮为“重新编辑”
+实测值：notice.tone=error；notice.title='审核未通过'；notice.lines 长度=3（原因 / 未通过字段：企业简介、行业标签 / 审核人 王审核 · 2026-12-02 18:20）
+证据文件：docs/evidence/ac1-04-enterprise-rejected.png
+结果：PASS
+
+[AC1-4b] 部分通过态（补充状态）
+期望值：提示条为警告色；点名未通过字段；可重新编辑
+实测值：notice.tone=warning；notice.title='部分字段已通过'；notice.lines 长度=3（未通过字段：行业标签）
+证据文件：docs/evidence/ac1-04b-enterprise-partial.png
+结果：PASS
+
+[AC1-5] 普通成员只读态
+期望值：role=staff 且 editable=false；顶部提示“仅企业管理员可编辑”；无提交/撤回按钮；底部为只读提示
+实测值：role=staff；editable=false；notice.title='仅企业管理员可编辑'；页面数据中 canRevoke=false；底部文案“普通成员仅可查看，修改请联系企业管理员”
+证据文件：docs/evidence/ac1-05-enterprise-readonly.png
+结果：PASS
+
+[AC2] CONTACT_NOT_ALLOWED 字段级错误落位
+期望值：在个人简介输入含邮箱的文案后保存，后端返回 CONTACT_NOT_ALLOWED，错误提示出现在“个人简介”输入框正下方，其余字段不出现错误
+实测值：点击保存后 page data errors={'bio':'该字段不允许填写手机号、邮箱或微信号'}（仅 bio 一个键）；昵称/职务下方无错误节点；错误节点 class=field-error error-bio，data-field=bio
+证据文件：docs/evidence/ac2-contact-not-allowed.png；单测 tests/profile-error-placement.spec.ts（6 例）
+结果：PASS
+
+[AC3] 未保存修改返回确认
+期望值：存在未保存修改时点“返回”，弹出模态确认框，标题/正文/按钮与约定文案一致；选择“继续编辑”留在本页
+实测值：wx.showModal 实参 title='离开页面？'，content='当前有未保存的修改，离开后修改将丢失。'，confirmText='放弃修改'，cancelText='继续编辑'；截图可见原生弹窗三要素
+证据文件：docs/evidence/ac3-unsaved-confirm.png；单测 tests/unsaved-guard.spec.ts（7 例）
+结果：PASS
+
+[AC4] 行业标签第 6 个触发上限
+期望值：行业标签选满 5 个后再选第 6 个，不加入列表，并在标签区下方出现上限提示；计数显示 5/5
+实测值：selected=['智能制造','工业设计','供应链服务','软件开发','新能源']（长度=5）；直接调用第 6 个选项的点击处理函数后 hint='行业标签最多选择 5 个，已达上限'，form.industryTags 长度仍为 5；计数 5/5
+证据文件：docs/evidence/ac4-industry-tag-limit.png；单测 tests/enterprise-tags.spec.ts（6 例）
+结果：PASS
+
+[BUILD] 构建与质量门禁
+期望值：三条命令退出码均为 0；单测 9 个文件 56 例全部通过
+实测值：npm run build:npm exit=0（files 1191, bytes 1533408）；npx tsc --noEmit exit=0；npx vitest run exit=0（Test Files 9 passed (9)，Tests 56 passed (56)）
+证据文件：docs/checks/build-npm.log、docs/checks/typecheck.log、docs/checks/test.log
+结果：PASS
+
+[说明] AC4 交互说明：微信开发者工具 automator 的 page.$ 无法定位自定义组件内部节点，故通过 automation_evaluate 取到 tag-picker 组件实例并调用其真实的点击处理函数 onToggle（与手指点击走同一分支），随后用截图记录最终 UI；纯逻辑另有 6 例单测覆盖。

@@ -1,0 +1,41 @@
+<view class="tp">
+  <view class="tp-head">
+    <text class="tp-label">{{label}}</text>
+    <text class="tp-count">{{selected.length}}/{{max}}</text>
+  </view>
+
+  <view class="tp-tags" id="tag-picker-{{pickKey}}">
+    <view
+      wx:for="{{selectedViews}}"
+      wx:key="value"
+      class="tp-chip"
+      data-value="{{item.value}}"
+      bindtap="onRemove"
+    >{{item.label}}<text class="tp-chip-x">×</text></view>
+    <view wx:if="{{!readonly}}" class="tp-add" bindtap="open" id="tag-add-{{pickKey}}">{{selectedViews.length === 0 ? '选择标签' : '＋ 添加'}}</view>
+  </view>
+
+  <view wx:if="{{hint}}" class="tag-limit-hint" id="tag-limit-hint-{{pickKey}}">{{hint}}</view>
+
+  <t-popup visible="{{visible}}" placement="bottom" bind:visible-change="onVisibleChange">
+    <view class="tp-sheet">
+      <view class="tp-sheet-head">
+        <text class="tp-sheet-title">{{label}}</text>
+        <text class="tp-sheet-sub">最多 {{max}} 个，已选 {{selected.length}} 个</text>
+      </view>
+      <view class="tp-options">
+        <view
+          wx:for="{{optionViews}}"
+          wx:key="value"
+          id="tag-opt-{{pickKey}}-{{index}}"
+          class="tp-option {{item.checked ? 'tp-option-on' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onToggle"
+        >{{item.label}}</view>
+      </view>
+      <view class="tp-sheet-foot">
+        <t-button style="width:100%;display:block" theme="primary" block bind:tap="close">完成</t-button>
+      </view>
+    </view>
+  </t-popup>
+</view>

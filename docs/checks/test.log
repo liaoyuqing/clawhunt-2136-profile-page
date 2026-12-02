@@ -1,0 +1,18 @@
+command: npx vitest run
+exit: 0
+RUN  v2.1.9 E:/AI接单/Clawhunt-4/delivery/work/2136/repo
+
+ ✓ tests/avatar-crop.spec.ts (6 tests) 8ms
+ ✓ tests/http-method.spec.ts (2 tests) 6ms
+ ✓ tests/profile-form.spec.ts (5 tests) 9ms
+ ✓ tests/profile-error-placement.spec.ts (6 tests) 10ms
+ ✓ tests/enterprise-tags.spec.ts (6 tests) 11ms
+ ✓ tests/unsaved-guard.spec.ts (13 tests) 12ms
+ ✓ tests/mock-api.spec.ts (9 tests) 14ms
+ ✓ tests/enterprise-diff.spec.ts (5 tests) 10ms
+ ✓ tests/enterprise-state.spec.ts (10 tests) 14ms
+
+ Test Files  9 passed (9)
+      Tests  62 passed (62)
+   Start at  03:39:04
+   Duration  9.24s (transform 1.21s, setup 0ms, collect 1.93s, tests 94ms, environment 4ms, prepare 2.34s)

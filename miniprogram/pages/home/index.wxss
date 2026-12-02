@@ -1,0 +1,54 @@
+.hero {
+  padding: 40rpx 32rpx 24rpx;
+}
+
+.hero-title {
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.hero-sub {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+.entries {
+  margin: 8rpx 24rpx;
+}
+
+.entry {
+  position: relative;
+  padding: 28rpx 56rpx 28rpx 28rpx;
+  margin-bottom: 20rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+}
+
+.entry-title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.entry-desc {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #8a9099;
+}
+
+.entry-arrow {
+  position: absolute;
+  right: 28rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c4c8ce;
+  font-size: 40rpx;
+}
+
+.hint {
+  margin: 24rpx 32rpx 60rpx;
+  font-size: 22rpx;
+  color: #8a9099;
+  line-height: 1.6;
+}

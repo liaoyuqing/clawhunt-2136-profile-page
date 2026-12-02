@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">会员空间 · 资料维护</view>
+    <view class="hero-sub">演示入口：每种状态都可直接打开，全部为虚构数据与接口 mock</view>
+  </view>
+
+  <view class="entries">
+    <view
+      wx:for="{{entries}}"
+      wx:key="key"
+      class="entry"
+      data-url="{{item.url}}"
+      data-key="{{item.key}}"
+      bindtap="onOpen"
+    >
+      <view class="entry-title">{{item.title}}</view>
+      <view class="entry-desc">{{item.desc}}</view>
+      <view class="entry-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="hint">提示：个人资料页点击「返回」时，若有未保存修改会先弹确认框。</view>
+</view>

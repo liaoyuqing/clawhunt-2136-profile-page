@@ -1,0 +1,80 @@
+<view class="page">
+  <view class="nav">
+    <view class="nav-back" id="btn-back" bindtap="onBack">返回</view>
+    <view class="nav-title">个人资料</view>
+    <view class="nav-right">即时保存</view>
+  </view>
+
+  <view class="card">
+    <view class="avatar-row">
+      <view class="avatar" id="avatar-picker" bindtap="onChooseAvatar">
+        <image wx:if="{{form.avatar}}" class="avatar-img" src="{{form.avatar}}" mode="aspectFill"></image>
+        <view wx:else class="avatar-empty">
+          <view class="avatar-plus">＋</view>
+          <view class="avatar-tip">上传</view>
+        </view>
+      </view>
+      <view class="avatar-desc">
+        <view class="avatar-title">头像</view>
+        <view class="avatar-sub">选择后自动裁剪为 1:1（320×320）再上传</view>
+        <view wx:if="{{avatarNote}}" class="avatar-note">{{avatarNote}}</view>
+      </view>
+    </view>
+    <view wx:if="{{errors.avatar}}" class="field-error error-avatar" data-field="avatar">{{errors.avatar}}</view>
+  </view>
+
+  <view class="card">
+    <view class="field-block">
+      <view class="label-row">
+        <text class="label">昵称</text>
+        <text class="counter">支持一键填入微信昵称</text>
+      </view>
+      <input
+        id="input-nickname"
+        class="input"
+        type="nickname"
+        maxlength="-1"
+        value="{{form.nickname}}"
+        placeholder="点击使用微信昵称"
+        bindinput="onNicknameInput"
+      />
+      <view wx:if="{{errors.nickname}}" class="field-error error-nickname" data-field="nickname">{{errors.nickname}}</view>
+    </view>
+
+    <view class="field-block">
+      <view class="label-row"><text class="label">职务</text></view>
+      <input
+        id="input-job"
+        class="input"
+        maxlength="-1"
+        value="{{form.jobTitle}}"
+        placeholder="例如：招商经理"
+        bindinput="onJobTitleInput"
+      />
+      <view wx:if="{{errors.jobTitle}}" class="field-error error-job-title" data-field="jobTitle">{{errors.jobTitle}}</view>
+    </view>
+
+    <view class="field-block">
+      <view class="label-row">
+        <text class="label">个人简介</text>
+        <text class="counter {{bioCount > bioMax ? 'counter-over' : ''}}">{{bioCount}}/{{bioMax}}</text>
+      </view>
+      <textarea
+        id="input-bio"
+        class="textarea"
+        maxlength="-1"
+        value="{{form.bio}}"
+        placeholder="介绍一下你的业务方向与资源"
+        bindinput="onBioInput"
+      ></textarea>
+      <view wx:if="{{errors.bio}}" class="field-error error-bio" data-field="bio">{{errors.bio}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{serverMessage}}" class="server-msg">{{serverMessage}}</view>
+
+  <view class="footer">
+    <t-button style="width:100%;display:block" theme="primary" block="{{true}}" loading="{{saving}}" id="btn-save" bind:tap="onSave">保存</t-button>
+    <view class="footer-tip">保存后立即生效，个人资料不需要审核</view>
+  </view>
+</view>

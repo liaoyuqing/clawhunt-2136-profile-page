@@ -1,0 +1,149 @@
+<view class="page">
+  <view class="nav">
+    <view class="nav-back" id="btn-back" bindtap="onBack">返回</view>
+    <view class="nav-title">企业资料</view>
+    <view class="nav-right">{{roleLabel}}</view>
+  </view>
+
+  <view wx:if="{{notice}}" class="notice notice-{{notice.tone}}" id="notice-bar">
+    <view class="notice-head">
+      <text class="notice-title">{{notice.title}}</text>
+      <text wx:if="{{canRevoke}}" class="notice-link" id="btn-revoke" bindtap="onRevoke">撤回提交</text>
+    </view>
+    <view wx:for="{{notice.lines}}" wx:key="*this" class="notice-line">{{item}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">企业身份（只读）</view>
+    <view class="readonly-row">
+      <text class="ro-label">企业全称</text>
+      <text class="ro-value" id="ro-full-name">{{identity.fullName}}</text>
+    </view>
+    <view class="readonly-row">
+      <text class="ro-label">统一社会信用代码</text>
+      <text class="ro-value" id="ro-credit-code">{{identity.creditCode}}</text>
+    </view>
+    <view class="readonly-row">
+      <text class="ro-label">会员等级</text>
+      <text class="ro-value" id="ro-member-level">{{identity.memberLevel}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">企业资料</view>
+
+    <block wx:if="{{editable}}">
+      <view class="field-block">
+        <view class="label-row"><text class="label">企业 Logo</text><text class="counter">1:1</text></view>
+        <view class="logo-row">
+          <view class="logo" id="logo-picker" bindtap="onChooseLogo">
+            <image wx:if="{{form.logo}}" class="logo-img" src="{{form.logo}}" mode="aspectFill"></image>
+            <view wx:else class="logo-empty">＋</view>
+          </view>
+          <text class="logo-tip">建议 320×320，提交后随资料一并送审</text>
+        </view>
+      </view>
+
+      <view class="field-block">
+        <view class="label-row"><text class="label">企业简称</text></view>
+        <input id="input-short-name" class="input" maxlength="-1" value="{{form.shortName}}" bindinput="onShortNameInput" />
+        <view wx:if="{{errors.shortName}}" class="field-error error-short-name">{{errors.shortName}}</view>
+      </view>
+
+      <view class="field-block">
+        <view class="label-row">
+          <text class="label">企业简介</text>
+          <text class="counter {{introCount > introMax ? 'counter-over' : ''}}">{{introCount}}/{{introMax}}</text>
+        </view>
+        <textarea id="input-intro" class="textarea" maxlength="-1" value="{{form.intro}}" bindinput="onIntroInput"></textarea>
+        <view wx:if="{{errors.intro}}" class="field-error error-intro">{{errors.intro}}</view>
+      </view>
+
+      <view class="field-block">
+        <tag-picker
+          id="tp-industry"
+          label="行业标签"
+          pick-key="industry"
+          max="{{industryMax}}"
+          options="{{industryOptions}}"
+          selected="{{form.industryTags}}"
+          bind:change="onIndustryChange"
+          bind:limit="onTagLimit"
+        />
+        <view wx:if="{{errors.industryTags}}" class="field-error error-industry">{{errors.industryTags}}</view>
+      </view>
+
+      <view class="field-block">
+        <tag-picker
+          id="tp-resource"
+          label="可提供资源"
+          pick-key="resource"
+          max="{{resourceMax}}"
+          options="{{resourceOptions}}"
+          selected="{{form.resourceTags}}"
+          bind:change="onResourceChange"
+        />
+      </view>
+
+      <view class="field-block">
+        <tag-picker
+          id="tp-demand"
+          label="需求标签"
+          pick-key="demand"
+          max="{{demandMax}}"
+          options="{{demandOptions}}"
+          selected="{{form.demandTags}}"
+          bind:change="onDemandChange"
+        />
+      </view>
+
+      <view class="field-block">
+        <view class="label-row"><text class="label">人员规模</text></view>
+        <picker mode="selector" range="{{scaleLabels}}" value="{{scaleIndex}}" bindchange="onScaleChange">
+          <view class="picker-value" id="picker-scale">{{scaleLabel}}<text class="picker-arrow">›</text></view>
+        </picker>
+      </view>
+
+      <view class="field-block">
+        <view class="label-row"><text class="label">所在街道</text><text class="counter">选项来自街道接口</text></view>
+        <picker mode="selector" range="{{streetLabels}}" value="{{streetIndex}}" bindchange="onStreetChange">
+          <view class="picker-value" id="picker-street">{{streetLabel}}<text class="picker-arrow">›</text></view>
+        </picker>
+        <view wx:if="{{errors.streetCode}}" class="field-error error-street">{{errors.streetCode}}</view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="readonly-row"><text class="ro-label">企业 Logo</text><text class="ro-value">{{logoText}}</text></view>
+      <view class="readonly-row"><text class="ro-label">企业简称</text><text class="ro-value">{{form.shortName}}</text></view>
+      <view class="readonly-row readonly-block"><text class="ro-label">企业简介</text><text class="ro-value">{{form.intro}}</text></view>
+      <view class="readonly-row"><text class="ro-label">行业标签</text><text class="ro-value">{{industryText}}</text></view>
+      <view class="readonly-row"><text class="ro-label">可提供资源</text><text class="ro-value">{{resourceText}}</text></view>
+      <view class="readonly-row"><text class="ro-label">需求标签</text><text class="ro-value">{{demandText}}</text></view>
+      <view class="readonly-row"><text class="ro-label">人员规模</text><text class="ro-value">{{scaleLabel}}</text></view>
+      <view class="readonly-row"><text class="ro-label">所在街道</text><text class="ro-value">{{streetLabel}}</text></view>
+    </block>
+  </view>
+
+  <view wx:if="{{showDiff}}" class="card" id="diff-card">
+    <view class="card-title">
+      <text>本次修改前后对比</text>
+      <text class="diff-count">{{diff.length}} 项变更</text>
+    </view>
+    <view wx:for="{{diff}}" wx:key="key" class="diff-row" id="diff-{{item.key}}">
+      <text class="diff-label">{{item.label}}</text>
+      <view class="diff-values">
+        <text class="diff-before">{{item.beforeText}}</text>
+        <text class="diff-arrow">→</text>
+        <text class="diff-after">{{item.afterText}}</text>
+      </view>
+    </view>
+    <view wx:if="{{diff.length === 0}}" class="diff-empty">本次提交没有修改任何字段</view>
+  </view>
+
+  <view class="footer">
+    <t-button style="width:100%;display:block" wx:if="{{editable}}" theme="primary" block="{{true}}" loading="{{saving}}" id="btn-submit" bind:tap="onSubmit">提交员工确认</t-button>
+    <t-button style="width:100%;display:block" wx:elif="{{canReedit && !editing}}" theme="primary" variant="outline" block="{{true}}" id="btn-reedit" bind:tap="onReedit">重新编辑</t-button>
+    <view wx:else class="footer-readonly">{{footerTip}}</view>
+  </view>
+</view>
